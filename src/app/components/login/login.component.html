@@ -1,0 +1,33 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <h2 style="color: #ceb600;">Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Username</mat-label>
+        <input matInput placeholder="Enter username" formControlName="username" required style="color: rgb(255, 255, 255);">
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" placeholder="Enter password" formControlName="password" required style="color: rgb(255, 255, 255);">
+      </mat-form-field>
+
+      <div style="display: flex; justify-content: center; margin-top: 15px;">
+        <button 
+          mat-raised-button 
+          type="submit" 
+          [disabled]="loginForm.invalid" 
+          style="background-color: #007bff; color: white; font-weight: bold; border-radius: 8px;"
+        >
+          Login
+        </button>
+      </div>
+
+    </form>
+
+    <p *ngIf="loginError" style="color: #f44336; font-weight: bold;">
+      {{ loginError }}
+    </p>
+  </mat-card>
+</div>

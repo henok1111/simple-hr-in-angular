@@ -1,0 +1,39 @@
+<div class="employees-container">
+  <h2>Employees</h2>
+
+  <!-- Employee Form -->
+  <form [formGroup]="employeeForm" (ngSubmit)="isEditing ? updateEmployee() : addEmployee()" class="employee-form">
+    <input formControlName="name" placeholder="Name">
+    <input formControlName="position" placeholder="Position">
+    <input formControlName="department" placeholder="Department">
+    <input type="number" formControlName="salary" placeholder="Salary">
+
+    <button type="submit">{{ isEditing ? 'Update' : 'Add' }} Employee</button>
+    <button type="button" *ngIf="isEditing" (click)="cancelEdit()">Cancel</button>
+  </form>
+
+  <!-- Employee Table -->
+  <table class="employee-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Position</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.position }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.salary }}</td>
+        <td>
+          <button (click)="editEmployee(emp)">Edit</button>
+          <button (click)="deleteEmployee(emp.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

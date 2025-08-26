@@ -1,0 +1,52 @@
+<div class="salary-container">
+  <h2>Manage Salaries</h2>
+
+  <form [formGroup]="salaryForm" (ngSubmit)="saveSalary()">
+    <label>Department:</label>
+    <select formControlName="departmentId" (change)="onDepartmentChange()">
+      <option value="">Select Department</option>
+      <option *ngFor="let dept of departments" [value]="dept.id">{{ dept.name }}</option>
+    </select>
+
+    <label>Month:</label>
+    <input type="text" formControlName="month" placeholder="Enter month">
+
+    <label>Year:</label>
+    <input type="number" formControlName="year" placeholder="Enter year">
+
+    <label>Amount:</label>
+    <input type="number" formControlName="amount" placeholder="Enter salary amount">
+
+    <div class="form-buttons">
+      <button type="submit">{{ isEditing ? 'Update Salary' : 'Add Salary' }}</button>
+      <button type="button" (click)="cancelEdit()">Cancel</button>
+    </div>
+  </form>
+
+  <hr>
+
+  <h3>Existing Salaries</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Department</th>
+        <th>Month</th>
+        <th>Year</th>
+        <th>Amount</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let salary of salaries">
+        <td>{{ getDepartmentName(salary.departmentId) }}</td>
+        <td>{{ salary.month }}</td>
+        <td>{{ salary.year }}</td>
+        <td>{{ salary.amount }}</td>
+        <td>
+          <button class="edit-btn" (click)="editSalary(salary)">Edit</button>
+          <button class="delete-btn" (click)="deleteSalary(salary.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,49 @@
+<div class="admin-home" style="background-color: #0a0f2f; min-height: 100vh; padding: 30px; font-family: Arial, sans-serif; color: #ffffff;">
+
+  <!-- Header -->
+  <h2 style="font-size: 26px; margin-bottom: 10px; color: #ffffff;">Welcome to Admin Dashboard</h2>
+  <p style="margin-bottom: 25px; color: #ffffff;">
+    Use the navigation menu to manage Employees, Departments, Companies, Candidates, and Salaries.
+  </p>
+
+  <!-- Dashboard Widgets Grid -->
+  <div class="dashboard-widgets" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    <div class="widget" style="background-color: #1f2a4a; color: #ffffff; padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+      Employees: {{ employeeCount }}
+    </div>
+    <div class="widget" style="background-color: #1f2a4a; color: #ffffff; padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+      Candidates: {{ candidateCount }}
+    </div>
+    <div class="widget" style="background-color: #1f2a4a; color: #ffffff; padding: 20px; border-radius: 10px; text-align: center; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+      Salaries Records: {{ salaries.length }}
+    </div>
+  </div>
+
+  <!-- Two-column layout for Salary Summary and Employee List -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+    
+    <!-- Salary Summary -->
+    <div class="salary-summary" *ngIf="salaries.length > 0" style="background-color: #1f2a4a; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); color: #ffffff;">
+      <h3 style="margin-bottom: 15px; color: #ffffff;">Salary Summary</h3>
+      <p>Maximum Salary: <b>{{ maxSalary }}</b></p>
+      <p>Minimum Salary: <b>{{ minSalary }}</b></p>
+    </div>
+
+    <!-- Employee List -->
+    <div class="employee-list" *ngIf="employees.length > 0" style="background-color: #1f2a4a; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); color: #ffffff;">
+      <h3 style="margin-bottom: 10px; color: #ffffff;">Employees (Sorted by Position)</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li *ngFor="let emp of employees" style="padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.2);">
+          {{ emp.position }} - {{ emp.name }} (Salary: {{ emp.salary }})
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Salary Distribution Chart -->
+  <div class="salary-chart" style="background-color: #1f2a4a; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); color: #ffffff;">
+    <h3 style="margin-bottom: 20px; text-align: center; color: #ffffff;">Salary Distribution</h3>
+    <canvas id="salaryChart" style="width: 100%; height: 400px;"></canvas>
+  </div>
+
+</div>

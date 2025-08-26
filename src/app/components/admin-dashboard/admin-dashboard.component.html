@@ -1,0 +1,32 @@
+<div class="admin-dashboard">
+  <!-- Top Navbar -->
+  <header class="dashboard-navbar">
+    <button class="back-button" routerLink="/login">&#8592; Back</button>
+    <div class="navbar-user">HR System</div>
+    <div class="navbar-logo">Admin</div>
+  </header>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <nav>
+        <a routerLink="/admin" 
+   routerLinkActive="active" 
+   [routerLinkActiveOptions]="{ exact: true }">
+  Home
+</a>
+
+<a routerLink="/admin/employees" routerLinkActive="active">Employees</a>
+<a routerLink="/admin/departments" routerLinkActive="active">Departments</a>
+<a routerLink="/admin/companies" routerLinkActive="active">Companies</a>
+<a routerLink="/admin/candidates" routerLinkActive="active">Candidates</a>
+<a routerLink="/admin/salaries" routerLinkActive="active">Salaries</a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="dashboard-content">
+      <router-outlet></router-outlet> <!-- Child components will render here -->
+    </main>
+  </div>
+</div>

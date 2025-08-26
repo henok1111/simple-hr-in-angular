@@ -1,0 +1,35 @@
+<div class="candidates">
+  <h2>Candidates</h2>
+
+  <form [formGroup]="candidateForm" (ngSubmit)="isEditing ? updateCandidate() : addCandidate()">
+    <input formControlName="name" placeholder="Name">
+    <input formControlName="position" placeholder="Position">
+    <input formControlName="appliedDepartment" placeholder="Department">
+    <input formControlName="email" placeholder="Email">
+    <input formControlName="phone" placeholder="Phone">
+    <button type="submit">{{ isEditing ? 'Update' : 'Add' }}</button>
+    <button type="button" (click)="cancelEdit()">Cancel</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Position</th><th>Department</th><th>Email</th><th>Phone</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let candidate of candidates">
+        <td>{{candidate.id}}</td>
+        <td>{{candidate.name}}</td>
+        <td>{{candidate.position}}</td>
+        <td>{{candidate.appliedDepartment}}</td>
+        <td>{{candidate.email}}</td>
+        <td>{{candidate.phone}}</td>
+        <td>
+          <button (click)="editCandidate(candidate)">Edit</button>
+          <button (click)="deleteCandidate(candidate.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
